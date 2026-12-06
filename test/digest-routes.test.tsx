@@ -61,8 +61,11 @@ function tableRows(html: string) {
   return [...html.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr\s*>/gi)]
     .map(([row]) => ({
       html: row,
-      cells: [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td\s*>/gi)]
-        .map(([, cell]) => text(cell)),
+      cells: [...row.matchAll(/<(td|th)\b([^>]*)>([\s\S]*?)<\/\1\s*>/gi)]
+        // Row headers are data; column-only header rows are excluded below.
+        .filter(([, tag, attributes]) => tag.toLowerCase() === 'td'
+          || /\bscope\s*=\s*(?:"row"|'row'|row(?=[\s>]|$))/i.test(attributes))
+        .map(([, , , cell]) => text(cell)),
     }))
     .filter((row) => row.cells.length > 0);
 }
@@ -122,10 +125,12 @@ describe('digest routes', () => {
     for (const job of expected.rows) {
       const row = rows.find((row) => row.cells.includes(job.job));
       expect(row, `table row for ${job.job}`).toBeDefined();
-      expect(row!.cells).toEqual(expect.arrayContaining([
+      expect(row!.cells).toEqual([
         job.job, job.owner ?? '—', String(job.runs), String(job.retries),
-        job.lastStatus, job.lastError ?? '—', job.firstAt, job.lastAt,
-      ]));
+        // A recovered status can include an explanation of the failure history.
+        expect.stringMatching(new RegExp(`^${job.lastStatus}\\b`)),
+        job.lastError ?? '—', job.firstAt, job.lastAt,
+      ]);
     }
 
     const quiet = rows.find((row) => row.cells.includes('alpha-quiet'))!;
