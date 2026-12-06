@@ -40,9 +40,10 @@ and writes the self-contained HTML outside the repo. It does not upload anything
 )
 ```
 
-Inspect locally without copying the HTML or marker into logs, screenshots, git, issues,
-or chat attachments. Remove the local `index.html` when finished. The layout uses inline
-CSS and no client JavaScript; no asset build or additional files are needed.
+Inspect locally without copying the HTML or marker into logs, git, issues, or chat
+attachments. Never publish screenshots carrying the marker; any local screenshots stay
+outside git. Remove the local `index.html` when finished. The layout uses inline CSS and
+no client JavaScript; no asset build or additional files are needed.
 
 ## Publish only after separate consent
 

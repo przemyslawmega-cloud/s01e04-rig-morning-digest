@@ -46,6 +46,13 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Test and typecheck before publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm test
+          pnpm typecheck
+
       - name: Render the real digest outside the checkout
         shell: bash
         env:
