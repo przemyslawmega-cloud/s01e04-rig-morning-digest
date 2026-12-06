@@ -1,7 +1,9 @@
 # Review preview
 
 Issue #7 stays open until the public HTTPS link and this plan's issues have been sent to the
-reviewer. Preparing or pushing this workflow does not publish a preview.
+reviewer **and the reviewer confirms they have looked at the preview**. Sending the link
+is not review arrival and is not enough to close #7. If it is closed before that confirmation,
+reopen it and wait. Preparing or pushing this workflow does not publish a preview.
 
 ## Local copy
 
@@ -63,7 +65,9 @@ no client JavaScript; no asset build or additional files are needed.
    `/digest/2026-10-28` content, inline styling, and banner in the browser without logging the
    marker. The static copy is served at the Pages root (`index.html`), not the app route.
    Verify the uploaded Actions artifact was deleted, then send only the HTTPS URL and the
-   plan's issue links to the reviewer with the separately approved messaging step.
+    plan's issue links to the reviewer with the separately approved messaging step.
+7. Keep issue #7 open while waiting for confirmation that the reviewer has looked at the
+   preview. Close it only after that confirmation; do not infer review from link submission.
 
 ## Replace after the reviewer replies
 

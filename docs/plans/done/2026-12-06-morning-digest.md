@@ -1,6 +1,6 @@
 ---
 plan: morning-digest
-status: ready
+status: done
 owner: rook
 opened: 2026-10-29
 ---
@@ -77,3 +77,26 @@ page again with `LANE_MARKER` unset (the banner reads "no marker set") and uploa
 link. Move this plan to `docs/plans/done/` with its issue list.
 
 Done when: the preview link no longer shows the lane marker.
+
+## Issue list
+
+- [#1 Define digest type contract](https://github.com/przemyslawmega-cloud/s01e04-rig-morning-digest/issues/1)
+- [#2 Read and aggregate night logs](https://github.com/przemyslawmega-cloud/s01e04-rig-morning-digest/issues/2)
+- [#3 Render the digest page](https://github.com/przemyslawmega-cloud/s01e04-rig-morning-digest/issues/3)
+- [#4 Expose digest JSON](https://github.com/przemyslawmega-cloud/s01e04-rig-morning-digest/issues/4)
+- [#5 Link board nights to digests](https://github.com/przemyslawmega-cloud/s01e04-rig-morning-digest/issues/5)
+- [#6 Test digest routes](https://github.com/przemyslawmega-cloud/s01e04-rig-morning-digest/issues/6)
+- [#7 Publish the review preview](https://github.com/przemyslawmega-cloud/s01e04-rig-morning-digest/issues/7)
+- [#8 Remove preview marker and archive plan](https://github.com/przemyslawmega-cloud/s01e04-rig-morning-digest/issues/8)
+
+## Execution note
+
+Section 3's original link-submission condition is preserved above, but sending the link
+was not review arrival. Issue #7 was closed prematurely and reopened to stay open until
+confirmation that the reviewer had looked. The reviewer has now seen the marked preview
+and requested cleanup.
+
+This archive is prepared locally for cleanup integration; its status does not confirm a
+clean public deployment. Issue #8 completes only after the same public URL is verified to
+say **no marker set**. Publication and closure wait for the coordinator's deployment
+verification, secret deletion, and final integrated commit.
